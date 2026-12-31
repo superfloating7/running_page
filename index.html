@@ -5,24 +5,41 @@
     <script>
       (function () {
         const basePath = '%BASE_URL%';
-        const redirect = sessionStorage.getItem('redirect');
-        if (redirect) {
+        let redirect;
+        try {
+          redirect = sessionStorage.getItem('redirect');
           sessionStorage.removeItem('redirect');
+        } catch {}
+        if (redirect) {
           if (
-            redirect !== basePath + '/' &&
-            redirect !== basePath + '/index.html'
+            redirect.startsWith(basePath) &&
+            !redirect.startsWith('//') &&
+            redirect !== basePath &&
+            redirect !== basePath + 'index.html'
           ) {
             window.history.pushState(null, '', redirect);
           }
         }
       })();
     </script>
-    <link rel="icon" type="image/png" href="%BASE_URL%/images/favicon.png" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="%BASE_URL%images/journal-mark.svg"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hannah's Running Page</title>
+    <meta name="theme-color" content="#111111" />
+    <meta
+      name="description"
+      content="Hannah’s running archive. Routes, distance, and training records."
+    />
+    <title>Hannah — Running Archive</title>
   </head>
   <body>
     <div id="root"></div>
+    <noscript
+      >Please enable JavaScript to explore Hannah’s running journal.</noscript
+    >
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

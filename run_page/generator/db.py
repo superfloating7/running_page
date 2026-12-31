@@ -1,6 +1,7 @@
 import datetime
 import random
 import string
+from activity_types import classify_activity
 
 from geopy.geocoders import options, Nominatim
 from sqlalchemy import (
@@ -35,7 +36,9 @@ ACTIVITY_KEYS = [
     "name",
     "distance",
     "moving_time",
+    "elapsed_time",
     "type",
+    "source_type",
     "subtype",
     "start_date",
     "start_date_local",
@@ -56,6 +59,7 @@ class Activity(Base):
     moving_time = Column(Interval)
     elapsed_time = Column(Interval)
     type = Column(String)
+    source_type = Column(String)
     subtype = Column(String)
     start_date = Column(String)
     start_date_local = Column(String)
@@ -89,6 +93,12 @@ def update_or_create_activity(session, run_activity):
         )
 
         current_elevation_gain = 0.0  # default value
+        source_type = getattr(run_activity, "source_type", None) or (
+            activity.source_type if activity else None
+        )
+        activity_type = classify_activity(
+            run_activity.type, run_activity.name, run_activity.subtype, source_type
+        )
 
         # https://github.com/stravalib/stravalib/blob/main/src/stravalib/strava_model.py#L639C1-L643C41
         if (
@@ -134,7 +144,8 @@ def update_or_create_activity(session, run_activity):
                 distance=run_activity.distance,
                 moving_time=run_activity.moving_time,
                 elapsed_time=run_activity.elapsed_time,
-                type=run_activity.type,
+                type=activity_type,
+                source_type=source_type,
                 subtype=run_activity.subtype,
                 start_date=run_activity.start_date,
                 start_date_local=run_activity.start_date_local,
@@ -153,14 +164,17 @@ def update_or_create_activity(session, run_activity):
             activity.distance = float(run_activity.distance)
             activity.moving_time = run_activity.moving_time
             activity.elapsed_time = run_activity.elapsed_time
-            activity.type = run_activity.type
+            activity.type = activity_type
+            activity.source_type = source_type
             activity.subtype = run_activity.subtype
             activity.average_heartrate = run_activity.average_heartrate
             activity.average_speed = float(run_activity.average_speed)
             activity.elevation_gain = current_elevation_gain
-            activity.summary_polyline = (
+            incoming_polyline = (
                 run_activity.map and run_activity.map.summary_polyline or ""
             )
+            if incoming_polyline:
+                activity.summary_polyline = incoming_polyline
     except Exception as e:
         print(f"something wrong with {run_activity.id}")
         print(str(e))

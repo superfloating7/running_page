@@ -83,6 +83,8 @@ const MAX_DISTANCE_TITLE = IS_CHINESE ? '最远距离' : 'Max Distance';
 const MAX_SPEED_TITLE = IS_CHINESE ? '最快速度' : 'Max Speed';
 const TOTAL_TIME_TITLE = IS_CHINESE ? '总时间' : 'Total Time';
 const AVERAGE_SPEED_TITLE = IS_CHINESE ? '平均速度' : 'Average Speed';
+const AVERAGE_HEART_RATE_TITLE = IS_CHINESE ? '平均心率' : 'Average Heart Rate';
+const AVERAGE_DISTANCE_TITLE = IS_CHINESE ? '平均距离' : 'Average Distance';
 const TOTAL_DISTANCE_TITLE = IS_CHINESE ? '总距离' : 'Total Distance';
 const TOTAL_ELEVATION_GAIN_TITLE = IS_CHINESE
   ? '总海拔爬升'
@@ -119,6 +121,8 @@ const ACTIVITY_TOTAL = {
   MAX_SPEED_TITLE,
   TOTAL_TIME_TITLE,
   AVERAGE_SPEED_TITLE,
+  AVERAGE_HEART_RATE_TITLE,
+  AVERAGE_DISTANCE_TITLE,
   TOTAL_DISTANCE_TITLE,
   TOTAL_ELEVATION_GAIN_TITLE,
   YEARLY_TITLE,
@@ -203,7 +207,7 @@ export const getRuntimeSingleRunColor = (): string => {
 
 // map tiles vendor, maptiler or mapbox or stadiamaps
 // if you want to use maptiler, set the access token in MAP_TILE_ACCESS_TOKEN
-export const MAP_TILE_VENDOR = 'maptiler';
+export const MAP_TILE_VENDOR: string = 'maptiler';
 
 // map tiles style name, see MAP_TILE_STYLES for more details
 export const MAP_TILE_STYLE = 'basic-dark';

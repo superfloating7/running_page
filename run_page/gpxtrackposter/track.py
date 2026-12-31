@@ -22,6 +22,7 @@ from tcxreader.tcxreader import TCXReader
 
 from .exceptions import TrackLoadError
 from .utils import parse_datetime_to_local, get_normalized_sport_type
+from activity_types import classify_activity
 
 start_point = namedtuple("start_point", "lat lon")
 run_map = namedtuple("polyline", "summary_polyline")
@@ -54,6 +55,7 @@ class Track:
         self.run_id = 0
         self.start_latlng = []
         self.type = "Run"
+        self.source_type = None
         self.subtype = None  # for fit file
         self.device = ""
 
@@ -222,6 +224,14 @@ class Track:
             return 0
 
     def _load_gpx_data(self, gpx):
+        self.source_type = self._load_gpx_extensions_item(gpx, "activity_type")
+        self.track_name = self._load_gpx_extensions_item(gpx, "activity_name") or next(
+            (track.name for track in gpx.tracks if track.name), None
+        )
+        gpx_type = next((track.type for track in gpx.tracks if track.type), None)
+        self.type = classify_activity(
+            gpx_type, self.track_name, source_type=self.source_type
+        )
         self.start_time, self.end_time = gpx.get_time_bounds()
         if self.start_time is None or self.end_time is None:
             # may be it's treadmill run, so we just use the start and end time of the extensions
@@ -246,7 +256,8 @@ class Track:
         for t in gpx.tracks:
             for s in t.segments:
                 moving_time += self._calc_moving_time(s.points, 10)
-        gpx.simplify()
+        # Keep source GPS intact. Privacy filtering and display simplification
+        # happen on the exported copy, in that order.
         if self.length == 0:
             self._load_gpx_extensions_data(gpx)
             return
@@ -255,8 +266,8 @@ class Track:
         for t in gpx.tracks:
             if self.track_name is None:
                 self.track_name = t.name
-            if hasattr(t, "type") and t.type:
-                self.type = "Run" if t.type == "running" else t.type
+            if hasattr(t, "type") and t.type and not self.source_type:
+                self.type = classify_activity(t.type, self.track_name)
             for s in t.segments:
                 try:
                     extensions = [
@@ -322,12 +333,19 @@ class Track:
         )
 
     def _load_gpx_extensions_data(self, gpx):
+        # Stationary sports can have no track points or moving-time samples.
+        elapsed = self.end_time - self.start_time
+        self.moving_dict.setdefault("distance", self.length)
+        self.moving_dict.setdefault("average_speed", 0)
+        self.moving_dict.setdefault("moving_time", datetime.timedelta(0))
+        self.moving_dict.setdefault("elapsed_time", elapsed)
         gpx_extensions = (
             {}
             if gpx.extensions is None
             else {
                 lxml.etree.QName(extension).localname: extension.text
                 for extension in gpx.extensions
+                if extension.text not in (None, "")
             }
         )
         self.length = (
@@ -384,6 +402,10 @@ class Track:
         else:
             self.type = message["sport"].lower()
         self.subtype = message["sub_sport"] if "sub_sport" in message else None
+        self.source_type = message["sport"]
+        self.type = classify_activity(
+            self.type, self.track_name, self.subtype, self.source_type
+        )
 
         self.elevation_gain = (
             message["total_ascent"] if "total_ascent" in message else None
@@ -474,7 +496,10 @@ class Track:
         d = {
             "id": self.run_id,
             "name": (self.track_name if self.track_name else ""),  # maybe change later
-            "type": self.type,
+            "type": classify_activity(
+                self.type, self.track_name, self.subtype, self.source_type
+            ),
+            "source_type": self.source_type,
             "subtype": (self.subtype if self.subtype else ""),
             "start_date": self.start_time.strftime("%Y-%m-%d %H:%M:%S"),
             "end": self.end_time.strftime("%Y-%m-%d %H:%M:%S"),

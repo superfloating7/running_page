@@ -70,7 +70,9 @@ def range_hiding(
 
 
 def start_end_hiding(polyline: List[Tuple[float]], distance: int) -> List[Tuple[float]]:
-    start_index, end_index = 0, len(polyline) - 1
+    if distance <= 0:
+        return polyline
+    start_index, end_index = len(polyline), -1
 
     starting_distance = 0
     for i in range(1, len(polyline)):
@@ -94,7 +96,9 @@ def start_end_hiding(polyline: List[Tuple[float]], distance: int) -> List[Tuple[
 
 def filter_out(polyline_str):
     if not polyline_str:
-        return
+        return ""
+    if IGNORE_START_END_RANGE <= 0 and (not IGNORE_POLYLINE or IGNORE_RANGE <= 0):
+        return polyline_str
     pl = polyline.decode(polyline_str)
     if not pl:
         return polyline_str
@@ -103,5 +107,5 @@ def filter_out(polyline_str):
     new_pl = range_hiding(new_pl, IGNORE_POLYLINE, IGNORE_RANGE)
 
     if not new_pl:
-        return
+        return ""
     return polyline.encode(new_pl)

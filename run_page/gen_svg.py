@@ -166,8 +166,8 @@ def main():
         dest="min_distance",
         metavar="DISTANCE",
         type=float,
-        default=1.0,
-        help="min distance by km for track filter",
+        default=0.0,
+        help="Minimum track distance in km (default: 0, no distance cutoff).",
     )
     args_parser.add_argument(
         "--use-localtime",

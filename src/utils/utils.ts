@@ -19,15 +19,20 @@ export const ELEV_UNIT = IS_IMPERIAL ? 'ft' : 'm'; // Label
 
 export interface Activity {
   run_id: number;
+  garmin_id?: number;
   name: string;
   distance: number;
   moving_time: string;
+  elapsed_time?: string | null;
   type: string;
+  source_type?: string | null;
   subtype: string;
   start_date: string;
   start_date_local: string;
   location_country?: string | null;
   summary_polyline?: string | null;
+  route_status?: 'recorded' | 'partial' | 'missing';
+  gps_distance?: number;
   average_heartrate?: number | null;
   elevation_gain: number | null;
   average_speed: number;

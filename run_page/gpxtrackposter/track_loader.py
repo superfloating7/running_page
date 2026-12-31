@@ -14,6 +14,7 @@ sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 import concurrent.futures
 
 from generator.db import Activity, init_db
+from activity_types import classify_activity, RUNNING_TYPES
 
 from .exceptions import ParameterError, TrackLoadError
 from .track import Track
@@ -93,18 +94,30 @@ class TrackLoader:
 
         tracks = self._filter_tracks(tracks)
         # filter out tracks with length < min_length
-        return [t for t in tracks if t.length >= self.min_length]
+        return [
+            t
+            for t in tracks
+            if t.length >= self.min_length
+            or classify_activity(t.type, t.track_name, t.subtype, t.source_type)
+            == "Tennis"
+        ]
 
     def load_tracks_from_db(self, sql_file, is_grid=False):
         session = init_db(sql_file)
         if is_grid:
             activities = (
                 session.query(Activity)
+                .filter(Activity.type.in_(RUNNING_TYPES))
                 .filter(Activity.summary_polyline != "")
+                .filter(Activity.subtype != "indoor")
                 .order_by(Activity.start_date_local)
             )
         else:
-            activities = session.query(Activity).order_by(Activity.start_date_local)
+            activities = (
+                session.query(Activity)
+                .filter(Activity.type.in_(RUNNING_TYPES))
+                .order_by(Activity.start_date_local)
+            )
         tracks = []
         for activity in activities:
             t = Track()
@@ -119,7 +132,11 @@ class TrackLoader:
         filtered_tracks = []
         for t in tracks:
             file_name = t.file_names[0]
-            if int(t.length) == 0:
+            if (
+                int(t.length) == 0
+                and classify_activity(t.type, t.track_name, t.subtype, t.source_type)
+                != "Tennis"
+            ):
                 log.info(f"{file_name}: skipping empty track")
             elif not t.start_time_local:
                 log.info(f"{file_name}: skipping track without start time")

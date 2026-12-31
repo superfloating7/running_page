@@ -52,10 +52,16 @@ def to_date(ts):
 def make_activities_file(
     sql_file, data_dir, json_file, file_suffix="gpx", activity_title_dict={}
 ):
+    try:
+        with open(json_file) as existing:
+            previous_activities = json.load(existing)
+    except (FileNotFoundError, json.JSONDecodeError):
+        previous_activities = []
     generator = Generator(sql_file)
     generator.sync_from_data_dir(
         data_dir, file_suffix=file_suffix, activity_title_dict=activity_title_dict
     )
+    generator.restore_recorded_routes(previous_activities)
     activities_list = generator.load()
     with open(json_file, "w") as f:
         json.dump(activities_list, f)

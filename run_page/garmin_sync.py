@@ -254,6 +254,8 @@ def add_summary_info(file_data, summary_infos, fields=None):
                 "end_time",
                 "moving_time",
                 "elapsed_time",
+                "activity_type",
+                "activity_name",
             ]
         for field in fields:
             create_element(
@@ -330,7 +332,19 @@ def get_downloaded_ids(folder):
 
 
 def get_garmin_summary_infos(activity_summary, activity_id):
-    garmin_summary_infos = {}
+    activity_type = (
+        activity_summary.get("activityTypeDTO")
+        or activity_summary.get("activityType")
+        or {}
+    )
+    garmin_summary_infos = {
+        "activity_type": (
+            activity_type.get("typeKey", "")
+            if isinstance(activity_type, dict)
+            else str(activity_type)
+        ),
+        "activity_name": activity_summary.get("activityName", ""),
+    }
     try:
         summary_dto = activity_summary.get("summaryDTO")
         garmin_summary_infos["distance"] = summary_dto.get("distance")

@@ -1,20 +1,11 @@
-import Layout from '@/components/Layout';
-import getSiteMetadata from '@/hooks/useSiteMetadata';
-
-const NotFoundPage = () => {
-  const { siteUrl } = getSiteMetadata();
+export default function NotFound() {
   return (
-    <Layout>
-      <h1 className="my-2.5 text-5xl font-bold italic">404</h1>
-      <p>This page doesn&#39;t exist.</p>
-      <p className="text-gray-400">
-        If you wanna more message, you could visit{' '}
-        <a className="font-bold text-gray-400" href={siteUrl}>
-          {siteUrl}
-        </a>
-      </p>
-    </Layout>
+    <main className="page-message">
+      <span className="eyebrow">404</span>
+      <h1>Page not found.</h1>
+      <a className="primary-button" href={import.meta.env.BASE_URL}>
+        Back to archive →
+      </a>
+    </main>
   );
-};
-
-export default NotFoundPage;
+}
