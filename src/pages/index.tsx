@@ -210,12 +210,12 @@ export default function RunningJournal({
     <div className="journal-app" id="top">
       <Helmet>
         <html lang="en" />
-        <title>Hannah — Running Archive</title>
+        <title>hannah — Running Archive</title>
         <meta
           name="description"
-          content="Hannah’s running archive. Routes, distance, and training records."
+          content="hannah’s running archive. Routes, distance, and training records."
         />
-        <meta name="theme-color" content="#111111" />
+        <meta name="theme-color" content="#111317" />
       </Helmet>
       <a className="skip-link" href="#overview">
         Skip to running overview
@@ -224,11 +224,11 @@ export default function RunningJournal({
         <a
           className="wordmark"
           href={import.meta.env.BASE_URL}
-          aria-label="Hannah runs home"
+          aria-label="hannah runs home"
         >
           <span className="wordmark-monogram">h.</span>
           <span className="wordmark-name">
-            HANNAH YAN
+            hannah yan
             <br />
             RUNNING ARCHIVE
           </span>
@@ -738,7 +738,7 @@ export default function RunningJournal({
         <TennisJournal activities={activities} year={year} onSelect={openRun} />
       </main>
       <footer className="site-footer">
-        <span>Hannah Yan / Running archive</span>
+        <span>hannah yan / Running archive</span>
         <span>
           {latestRecord
             ? `Latest activity · ${formatDate(latestRecord)}`
@@ -753,7 +753,7 @@ export default function RunningJournal({
         </a>
       </footer>
       <a className="footer-wordmark" href="#top" aria-label="Back to top">
-        HANNAH
+        hannah
         <Arrow direction="up-right" />
       </a>
       {selectedRun && (

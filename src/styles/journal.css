@@ -2,15 +2,15 @@
 
 :root {
   font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', sans-serif;
-  color: #f3f2ef;
-  background: #111;
+  color: #f4f3ef;
+  background: #111317;
   color-scheme: dark;
   font-synthesis: none;
-  --ink: #f3f2ef;
-  --accent: #ff3152;
-  --muted: #999;
-  --line: #3a3a3a;
-  --paper: #111;
+  --ink: #f4f3ef;
+  --accent: #3d63ff;
+  --muted: #aaa;
+  --line: #393d45;
+  --paper: #111317;
 }
 * {
   box-sizing: border-box;
@@ -56,7 +56,7 @@ select:focus-visible,
 }
 ::selection {
   background: var(--accent);
-  color: #111;
+  color: var(--ink);
 }
 .journal-app {
   width: calc(100% - 64px);
@@ -144,7 +144,7 @@ select:focus-visible,
 }
 .hero-year {
   background: var(--accent);
-  color: #111;
+  color: #f8f7f1;
   position: relative;
   min-height: 470px;
   padding: 24px;
@@ -214,7 +214,7 @@ select:focus-visible,
   font-size: clamp(56px, 8vw, 145px);
   line-height: 1;
   letter-spacing: -0.06em;
-  color: #777;
+  color: #8d898f;
   font-weight: 500;
 }
 .hero-distance-bottom {
@@ -788,6 +788,7 @@ select option {
 .primary-button:hover {
   background: var(--accent);
   border-color: var(--accent);
+  color: var(--ink);
 }
 .secondary-button {
   background: transparent;
@@ -859,7 +860,7 @@ select option {
   height: 14px;
 }
 .poster-frame {
-  background: #070707;
+  background: var(--paper);
   padding: 30px;
 }
 .poster-frame svg {

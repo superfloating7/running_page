@@ -5,10 +5,10 @@ import { routePoints } from './RouteMap';
 import Arrow from './Arrow';
 
 const distanceBands = [
-  { ceiling: 5000, color: '#707070', label: '< 5 km' },
-  { ceiling: 10000, color: '#a0a0a0', label: '5–10 km' },
-  { ceiling: 21097.5, color: '#cccccc', label: '10–21.1 km' },
-  { ceiling: Infinity, color: '#ffffff', label: '≥ 21.1 km' },
+  { ceiling: 5000, color: '#3d63ff', label: '< 5 km' },
+  { ceiling: 10000, color: '#6c88ff', label: '5–10 km' },
+  { ceiling: 21097.5, color: '#9badff', label: '10–21.1 km' },
+  { ceiling: Infinity, color: '#cbd5ff', label: '≥ 21.1 km' },
 ];
 
 function downloadBlob(blob: Blob, filename: string) {
@@ -208,16 +208,16 @@ export default function RoutePoster({
             aria-labelledby="route-poster-label"
             fontFamily="Arial, Helvetica, sans-serif"
           >
-            <title id="route-poster-label">{`Hannah’s ${year} running route poster: ${routes.length} GPS routes from ${stats.count} runs`}</title>
-            <rect width="1200" height="1600" fill="#070707" />
-            <text x="72" y="90" fill="#f3f2ef" fontSize="16" letterSpacing="4">
-              HANNAH / RUNNING
+            <title id="route-poster-label">{`hannah’s ${year} running route poster: ${routes.length} GPS routes from ${stats.count} runs`}</title>
+            <rect width="1200" height="1600" fill="#111317" />
+            <text x="72" y="90" fill="#f4f3ef" fontSize="16" letterSpacing="4">
+              hannah / RUNNING
             </text>
             <text
               x="1128"
               y="90"
               textAnchor="end"
-              fill="#999999"
+              fill="#a0a4ab"
               fontSize="16"
               letterSpacing="2"
             >
@@ -226,37 +226,37 @@ export default function RoutePoster({
             <text
               x="65"
               y="224"
-              fill="#f3f2ef"
+              fill="#f4f3ef"
               fontSize="132"
               fontWeight="700"
               letterSpacing="-8"
             >
-              ROUTE ATLAS<tspan fill="#ff3152">.</tspan>
+              ROUTE ATLAS<tspan fill="#3d63ff">.</tspan>
             </text>
-            <g fill="#f3f2ef" fontSize="28">
+            <g fill="#f4f3ef" fontSize="28">
               <text x="72" y="285">
                 {number(stats.meters / 1000, 1)}
-                <tspan fill="#999999" fontSize="14">
+                <tspan fill="#a0a4ab" fontSize="14">
                   {' '}
                   KM RUNNING
                 </tspan>
               </text>
               <text x="470" y="285">
                 {stats.count}
-                <tspan fill="#999999" fontSize="14">
+                <tspan fill="#a0a4ab" fontSize="14">
                   {' '}
                   RUNS
                 </tspan>
               </text>
               <text x="760" y="285">
                 {routes.length}
-                <tspan fill="#999999" fontSize="14">
+                <tspan fill="#a0a4ab" fontSize="14">
                   {' '}
                   GPS ROUTES
                 </tspan>
               </text>
             </g>
-            <path d="M72 315H1128" stroke="#383838" />
+            <path d="M72 315H1128" stroke="#393d45" />
             {drawings.map(({ run, path }) => (
               <g key={run.run_id} data-run-id={run.run_id}>
                 <title>{`${run.name} · ${number(run.distance / 1000, 2)} km`}</title>
@@ -268,30 +268,30 @@ export default function RoutePoster({
                       ? distanceBands.find(
                           (band) => run.distance < band.ceiling
                         )!.color
-                      : '#f3f2ef'
+                      : '#3d63ff'
                   }
-                  strokeWidth={columns > 12 ? 1.4 : 1.9}
+                  strokeWidth={columns > 12 ? 2.3 : 3}
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
               </g>
             ))}
-            <path d="M72 1430H1128" stroke="#383838" />
+            <path d="M72 1430H1128" stroke="#393d45" />
             <text
               x="72"
               y="1490"
-              fill="#f3f2ef"
+              fill="#f4f3ef"
               fontSize="44"
               fontWeight="700"
               letterSpacing="-2"
             >
-              HANNAH
+              hannah
             </text>
             <text
               x="1128"
               y="1490"
               textAnchor="end"
-              fill="#999999"
+              fill="#a0a4ab"
               fontSize="16"
               letterSpacing="1"
             >
@@ -310,7 +310,7 @@ export default function RoutePoster({
                     <text
                       x={94 + index * 240}
                       y="1521"
-                      fill="#999999"
+                      fill="#a0a4ab"
                       fontSize="14"
                     >
                       {band.label}
@@ -319,7 +319,7 @@ export default function RoutePoster({
                 ))}
               </g>
             ) : (
-              <text x="72" y="1520" fill="#999999" fontSize="13">
+              <text x="72" y="1520" fill="#a0a4ab" fontSize="13">
                 Oldest → newest · Individually scaled
               </text>
             )}

@@ -254,7 +254,7 @@ export default function RouteMap({
               )
               .join(' ')}
             fill="none"
-            stroke="#ff3152"
+            stroke="#3d63ff"
             strokeOpacity={routes.length > 25 ? 0.46 : 0.85}
             strokeWidth={routes.length > 1 ? 2.4 : 3.5}
             strokeLinecap="round"
