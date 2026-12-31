@@ -192,21 +192,24 @@ export default function RouteMap({
           };
         }}
         onPointerMove={(event) => {
-          if (!dragRef.current) return;
-          const dx = event.clientX - dragRef.current.x,
-            dy = event.clientY - dragRef.current.y;
+          const drag = dragRef.current;
+          if (!drag) return;
+          const dx = event.clientX - drag.x,
+            dy = event.clientY - drag.y;
           if (Math.abs(dx) + Math.abs(dy) > 5) {
             event.currentTarget.setPointerCapture(event.pointerId);
-            dragRef.current.moved = true;
+            drag.moved = true;
             draggedRef.current = true;
             const ratio =
               width / event.currentTarget.getBoundingClientRect().width;
+            // Pointer-up/cancel may clear the ref before React applies this update.
+            const center: Point = [
+              drag.center[0] - (dx * ratio) / worldSize,
+              drag.center[1] - (dy * ratio) / worldSize,
+            ];
             setView((v) => ({
               ...v,
-              center: [
-                dragRef.current!.center[0] - (dx * ratio) / worldSize,
-                dragRef.current!.center[1] - (dy * ratio) / worldSize,
-              ],
+              center,
             }));
           }
         }}
