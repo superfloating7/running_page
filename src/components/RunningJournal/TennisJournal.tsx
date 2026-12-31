@@ -1,4 +1,5 @@
 import type { Activity } from '@/utils/utils';
+import Arrow from './Arrow';
 import {
   dateKey,
   duration,
@@ -82,7 +83,7 @@ export default function TennisJournal({
                 </time>
                 <strong>{activity.name}</strong>
                 <span>{duration(sessionSeconds(activity))}</span>
-                <span aria-hidden="true">↗</span>
+                <Arrow direction="up-right" />
               </button>
             ))
           ) : (

@@ -22,6 +22,7 @@ import { DistanceChart, RunCalendar } from '@/components/RunningJournal/Charts';
 import RunDetail from '@/components/RunningJournal/RunDetail';
 import TennisJournal from '@/components/RunningJournal/TennisJournal';
 import RoutePoster from '@/components/RunningJournal/RoutePoster';
+import Arrow from '@/components/RunningJournal/Arrow';
 
 const cityFor = (run: Activity) => {
   const location = locationForRun(run);
@@ -52,26 +53,6 @@ const cityNames: Record<string, string> = {
 const cityName = (city: string) => cityNames[city] || city;
 const readRunId = () =>
   Number(window.location.hash.match(/^#run_(\d+)$/)?.[1]) || null;
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d={diagonal ? 'M6 18 18 6M6 6h12v12' : 'M4 12h16m-6-6 6 6-6 6'}
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 export default function RunningJournal({
   allTime = false,
@@ -266,7 +247,7 @@ export default function RunningJournal({
           rel="noreferrer"
         >
           <span>Instagram</span>
-          <Arrow diagonal />
+          <Arrow direction="up-right" />
         </a>
       </header>
       <main>
@@ -306,7 +287,7 @@ export default function RunningJournal({
                 )}
               </strong>
               <a href="#heatmap" aria-label="View running heatmap">
-                ↘
+                <Arrow direction="down-right" />
               </a>
             </div>
             <div className="hero-distance">
@@ -325,7 +306,7 @@ export default function RunningJournal({
                   {stats.days} ACTIVE DAYS
                 </span>
                 <a href="#poster">
-                  ROUTE ATLAS <Arrow diagonal />
+                  ROUTE ATLAS <Arrow direction="up-right" />
                 </a>
               </div>
             </div>
@@ -427,7 +408,9 @@ export default function RunningJournal({
                   <span className="eyebrow">LOCATION</span>
                   <h2>
                     {activeCity ? cityName(activeCity[0]) : 'My running routes'}
-                    <span className="map-heading-dot">↗</span>
+                    <span className="map-heading-dot">
+                      <Arrow direction="up-right" />
+                    </span>
                   </h2>
                 </div>
                 {cities.length > 1 && (
@@ -511,7 +494,8 @@ export default function RunningJournal({
                     className="text-link"
                     onClick={() => openRun(longest)}
                   >
-                    {formatDate(longest.start_date_local)} <Arrow diagonal />
+                    {formatDate(longest.start_date_local)}{' '}
+                    <Arrow direction="up-right" />
                   </button>
                 )}
                 <div className="milestone-bottom">
@@ -563,7 +547,7 @@ export default function RunningJournal({
                 >
                   <div className="route-card-top">
                     <span className="eyebrow">{label}</span>
-                    <Arrow diagonal />
+                    <Arrow direction="up-right" />
                   </div>
                   <div className="route-art">
                     <RouteDrawing run={run} />
@@ -711,7 +695,7 @@ export default function RunningJournal({
                         aria-label={`View ${run.name} on ${dateKey(run)}`}
                         onClick={() => openRun(run)}
                       >
-                        <Arrow diagonal />
+                        <Arrow direction="up-right" />
                       </button>
                     </td>
                   </tr>
@@ -765,11 +749,12 @@ export default function RunningJournal({
           target="_blank"
           rel="noreferrer"
         >
-          GitHub <Arrow diagonal />
+          GitHub <Arrow direction="up-right" />
         </a>
       </footer>
       <a className="footer-wordmark" href="#top" aria-label="Back to top">
-        HANNAH<span>↗</span>
+        HANNAH
+        <Arrow direction="up-right" />
       </a>
       {selectedRun && (
         <RunDetail

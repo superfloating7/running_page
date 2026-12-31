@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import type { Activity } from '@/utils/utils';
 import { isRun, number, summarize } from '@/utils/runningStats';
 import { routePoints } from './RouteMap';
+import Arrow from './Arrow';
 
 const distanceBands = [
   { ceiling: 5000, color: '#707070', label: '< 5 km' },
@@ -173,7 +174,9 @@ export default function RoutePoster({
       </div>
       <div className="poster-toolbar">
         <details className="poster-caption">
-          <summary>{routes.length} 条轨迹 · 从早到晚 ↗</summary>
+          <summary>
+            {routes.length} 条轨迹 · 从早到晚 <Arrow direction="up-right" />
+          </summary>
           <p>
             从左到右逐行排列，每条轨迹独立缩放。{running.length - routes.length}{' '}
             次室内、无 GPS 或 GPS 不完整的跑步仅计入统计。

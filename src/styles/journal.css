@@ -132,6 +132,11 @@ select:focus-visible,
 .hero-period {
   color: var(--accent);
 }
+.journal-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
 .hero-spread {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -160,12 +165,23 @@ select:focus-visible,
   margin: 26px 0 12px;
 }
 .hero-year > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   position: absolute;
   right: 20px;
   bottom: 12px;
   font-size: 100px;
   font-weight: 300;
   line-height: 1;
+}
+.hero-year .journal-arrow,
+.map-heading-dot .journal-arrow,
+.poster-caption .journal-arrow {
+  width: 1em;
+  height: 1em;
 }
 .hero-distance {
   padding: 24px 0 24px 24px;
@@ -1161,11 +1177,10 @@ select option {
   overflow: hidden;
   padding: 0 0 6px;
 }
-.footer-wordmark span {
+.footer-wordmark > .journal-arrow {
   color: var(--accent);
-  font-size: 0.8em;
-  font-weight: 300;
-  letter-spacing: -0.05em;
+  width: 0.8em;
+  height: 0.8em;
 }
 .sr-only {
   position: absolute;
